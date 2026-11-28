@@ -109,7 +109,7 @@ class PolarDiagramCurve(PolarDiagram):
         """
         wa_ls = np.linspace(0, 360, wa_resolution)
         return [
-            np.row_stack([[ws_] * len(wa_ls), wa_ls, self(ws_, wa_ls)])
+            np.vstack([[ws_] * len(wa_ls), wa_ls, self(ws_, wa_ls)])
             for ws_ in ws
         ]
 

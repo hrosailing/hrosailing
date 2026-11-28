@@ -134,7 +134,7 @@ class PolarDiagramTable(PolarDiagram):
                     self(ws_, wa_, interpolator) for wa_ in self.wind_angles
                 ]
             slices.append(
-                np.row_stack(
+                np.vstack(
                     [[ws_] * len(self.wind_angles), self.wind_angles, bsp]
                 )
             )
@@ -539,7 +539,7 @@ class PolarDiagramTable(PolarDiagram):
         symmetric_wa_resolution = np.concatenate(
             [self.wind_angles, 360 - np.flip(self.wind_angles)]
         )
-        symmetric_bsps = np.row_stack(
+        symmetric_bsps = np.vstack(
             (self.boat_speeds, np.flip(self.boat_speeds, axis=0))
         )
 
@@ -808,7 +808,7 @@ def _sort_table(ws_resolution, wa_resolution, bsps):
 def _delete_multiple_180_degree_occurrences(wa_resolution, bsps):
     mid = np.where(wa_resolution == 180)[0][0]
     wa_resolution = np.delete(wa_resolution, mid)
-    bsps = np.row_stack((bsps[:mid, :], bsps[mid + 1 :, :]))
+    bsps = np.vstack((bsps[:mid, :], bsps[mid + 1 :, :]))
 
     return wa_resolution, bsps
 

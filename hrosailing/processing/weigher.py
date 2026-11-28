@@ -661,7 +661,7 @@ class FuzzyBool:
         """
 
         def eval_fun(x):
-            concat = np.row_stack([one(x), other(x)])
+            concat = np.vstack([one(x), other(x)])
             return np.min(concat, axis=0)[0]
 
         return cls(eval_fun)
@@ -683,7 +683,7 @@ class FuzzyBool:
         """
 
         def eval_fun(x):
-            concat = np.row_stack([one(x), other(x)])
+            concat = np.vstack([one(x), other(x)])
             return np.max(concat, axis=0)[0]
 
         return cls(eval_fun)

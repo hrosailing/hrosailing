@@ -133,7 +133,7 @@ class GlobeModel(ABC):
 
         """
         start, end = _ensure_2d(start, end)
-        start, end = self.project(np.row_stack([start, end]))
+        start, end = self.project(np.vstack([start, end]))
         path = self.shortest_projected_path(start, end, res)
         return self.lat_lon(path)
 
@@ -161,7 +161,7 @@ class FlatMercatorProjection(GlobeModel):
         pole = _on_ball(np.array(virt_northpole))
         zero = _on_ball(np.array(virt_zero))
         east = np.cross(pole, zero)
-        self._transform_mat = np.row_stack([zero, east, pole]).transpose()
+        self._transform_mat = np.vstack([zero, east, pole]).transpose()
         self._inverse_transform_mat = np.linalg.inv(self._transform_mat)
 
         self._earth_radius = earth_radius
@@ -268,7 +268,7 @@ class SphericalGlobe(GlobeModel):
         `GlobeModel.distance`
         """
 
-        start, end = _on_ball(np.row_stack([start, end]))
+        start, end = _on_ball(np.vstack([start, end]))
         angle = _angle(start, end)
         return self._earth_radius * angle
 
@@ -288,11 +288,11 @@ class SphericalGlobe(GlobeModel):
             np.array([[1, np.cos(angle)], [0, np.sin(angle)]])
         )
         proj2 = np.transpose(np.array([[1, 0, 0], [0, 1, 0]]))
-        proj3 = np.transpose(np.row_stack([start, end, np.array([0, 0, 1])]))
+        proj3 = np.transpose(np.vstack([start, end, np.array([0, 0, 1])]))
         proj = proj3 @ proj2 @ proj1
 
         # # start -> (1,0,0) -> (1, 0) -> (1, 0), end -> (0,1,0) -> (0,1) -> (cos(angle), sin(angle))
-        # inv_proj1 = np.linalg.inv(np.transpose(np.row_stack([start, end, np.array([0, 0, 1])])))
+        # inv_proj1 = np.linalg.inv(np.transpose(np.vstack([start, end, np.array([0, 0, 1])])))
         # inv_proj2 = np.transpose(np.array([[1, 0], [0, 1], [0, 0]]))
         # inv_proj = np.linalg.inv(proj2)@inv_proj2@inv_proj1
 
