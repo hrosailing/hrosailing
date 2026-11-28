@@ -349,7 +349,7 @@ class Polytope(Neighbourhood):
         Matrix to represent the normal vectors :math:`a_i` of the half
         spaces, i.e. :math:`A = (a_1, ... , a_m)^t`.
 
-        Defaults to `numpy.row_stack((numpy.eye(2), -numpy.eye(2)))`, i.e. :math:`(I_2, -I_2)^t`,
+        Defaults to `numpy.vstack((numpy.eye(2), -numpy.eye(2)))`, i.e. :math:`(I_2, -I_2)^t`,
         where :math:`I_d` is the d-dimensional identity matrix.
 
     b : array_like of shape (m, ), optional
@@ -364,7 +364,7 @@ class Polytope(Neighbourhood):
     """
 
     def __init__(
-        self, mat=np.row_stack((np.eye(2), -np.eye(2))), b=0.05 * np.ones(4)
+        self, mat=np.vstack((np.eye(2), -np.eye(2))), b=0.05 * np.ones(4)
     ):
         # NaN's or infinite values can't be handled
         mat = np.asarray_chkfinite(mat)

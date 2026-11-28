@@ -118,7 +118,7 @@ class PolarDiagramPointcloud(PolarDiagram):
         if interpolator is not None:
             default_wind_angles = np.linspace(0, 360, wa_resolution)
             return [
-                np.row_stack(
+                np.vstack(
                     self(ws_, wa, interpolator) for wa in default_wind_angles
                 )
                 for ws_ in ws
@@ -294,7 +294,7 @@ class PolarDiagramPointcloud(PolarDiagram):
 
         mirrored_points = self.points
         mirrored_points[:, 1] = 360 - mirrored_points[:, 1]
-        symmetric_points = np.row_stack((self.points, mirrored_points))
+        symmetric_points = np.vstack((self.points, mirrored_points))
 
         return PolarDiagramPointcloud(symmetric_points)
 
@@ -323,7 +323,7 @@ class PolarDiagramPointcloud(PolarDiagram):
                 raise ValueError("`new_pts` has non-positive wind speeds")
             new_pts[:, 1] %= 360
 
-        self._points = np.row_stack((self._points, new_pts))
+        self._points = np.vstack((self._points, new_pts))
 
     def _get_points(self, ws, range_):
         wa = []
